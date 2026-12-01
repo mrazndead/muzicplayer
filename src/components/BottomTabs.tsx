@@ -16,6 +16,7 @@ export function BottomTabs({ activeTab, onTabChange, onRandomPlay, hasPlayer }: 
   const [randomPressed, setRandomPressed] = useState(false);
 
   const handleRandomClick = () => {
+    if (randomPressed) return; // ignore rapid double taps so only one random song starts
     setRandomPressed(true);
     onRandomPlay();
     setTimeout(() => setRandomPressed(false), 600);
@@ -23,6 +24,9 @@ export function BottomTabs({ activeTab, onTabChange, onRandomPlay, hasPlayer }: 
 
   const tabBtn = (id: TabId, Icon: typeof Home, label: string, badge?: number) => (
     <button
+      type="button"
+      aria-label={label}
+      aria-current={activeTab === id ? "page" : undefined}
       onClick={() => onTabChange(id)}
       className={`flex flex-col items-center gap-0.5 py-2 px-3 transition-all duration-300 relative rounded-full
         ${activeTab === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
@@ -56,6 +60,8 @@ export function BottomTabs({ activeTab, onTabChange, onRandomPlay, hasPlayer }: 
 
         {/* Random */}
         <motion.button
+          type="button"
+          aria-label="Play a random song"
           onClick={handleRandomClick}
           animate={randomPressed ? { scale: [1, 1.15, 1], rotate: [0, 180, 360] } : {}}
           transition={{ duration: 0.5, ease: "easeOut" }}
