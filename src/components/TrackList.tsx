@@ -70,6 +70,7 @@ async function downloadTrack(track: AudiusTrack) {
 const SOURCE_LABELS: Record<string, { label: string; className: string }> = {
   audius: { label: "AUDIUS", className: "bg-fuchsia-500/15 text-fuchsia-300 ring-fuchsia-400/20" },
   jamendo: { label: "JAMENDO", className: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/20" },
+  ccmixter: { label: "CCMIXTER", className: "bg-primary/15 text-primary ring-primary/20" },
   archive: { label: "ARCHIVE", className: "bg-amber-500/15 text-amber-300 ring-amber-400/20" },
   local: { label: "LOCAL", className: "bg-sky-500/15 text-sky-300 ring-sky-400/20" },
   youtube: { label: "YOUTUBE", className: "bg-red-500/15 text-red-300 ring-red-400/20" },

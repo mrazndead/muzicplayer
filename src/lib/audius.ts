@@ -86,7 +86,7 @@ async function fetchWithRetry(url: string, retries = 2): Promise<Response> {
   return fetch(url); // fallback
 }
 
-export type TrackSource = "audius" | "jamendo" | "archive" | "local" | "youtube";
+export type TrackSource = "audius" | "jamendo" | "archive" | "ccmixter" | "local" | "youtube";
 
 export interface AudiusTrack {
   id: string;
@@ -165,6 +165,9 @@ export async function searchTracks(
     withTimeout(searchAudiusOnly(query, limit, 0), timeoutMs),
     withTimeout(searchJamendo(query, Math.min(30, Math.max(15, Math.floor(limit / 2)))), timeoutMs),
   ];
+  jobs.push(
+    withTimeout(import("@/lib/sources/ccmixter").then(({ searchCcMixter }) => searchCcMixter(query, 12)), timeoutMs),
+  );
   if (includeArchive) {
     jobs.push(
       withTimeout(
@@ -291,14 +294,14 @@ export async function getDownloadUrl(track: AudiusTrack): Promise<string | null>
   if (track.isLocal) return track.streamUrl ?? null;
   if (track.downloadUrl) return track.downloadUrl;
   const src = track.source ?? "audius";
-  if (src === "archive" || src === "jamendo") return track.streamUrl ?? null;
+  if (src === "archive" || src === "jamendo" || src === "ccmixter") return track.streamUrl ?? null;
   if (src === "audius") return getStreamUrl(track.id);
   return null;
 }
 
 export function canDownload(track: AudiusTrack): boolean {
   const src = track.source ?? (track.isLocal ? "local" : "audius");
-  return src === "audius" || src === "jamendo" || src === "archive";
+  return src === "audius" || src === "jamendo" || src === "archive" || src === "ccmixter";
 }
 
 export type ArtworkTrack = Pick<AudiusTrack, "id" | "title" | "artwork" | "isLocal" | "source">;

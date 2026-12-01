@@ -316,7 +316,14 @@ export function useAudioPlayer() {
         if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
       },
       onProgress: (currentTime, duration) => setState((s) => ({ ...s, currentTime, duration: duration || s.duration })),
-      onError: (message) => toast.error(message),
+      onError: (message) => {
+        // Unplayable YouTube songs skip ahead so AI DJ and radio queues keep flowing.
+        const s = stateRef.current;
+        if (s.queue.length > 1) {
+          toast.error("That YouTube song can't play here — skipping to the next one.");
+          setTimeout(() => nextTrackRef.current(), 400);
+        } else toast.error(message);
+      },
     });
     return () => setYouTubeBridgeCallbacks({});
   }, []);
