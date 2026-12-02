@@ -2,6 +2,10 @@ import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles, Send, Loader2, PlayCircle, Disc3, CalendarDays, Mic2, Heart, Headphones, ArrowUpRight } from "lucide-react";
 import studioImage from "@/assets/ai-dj-studio.jpg";
+import yearsImg from "@/assets/mix/years-charts.jpg";
+import artistsImg from "@/assets/mix/artists.jpg";
+import moodsImg from "@/assets/mix/moods.jpg";
+import genresImg from "@/assets/mix/genres-moments.jpg";
 import { supabase } from "@/integrations/supabase/client";
 import { AudiusTrack, searchTracks } from "@/lib/audius";
 import { TrackList } from "./TrackList";
@@ -38,6 +42,7 @@ const SUGGESTION_GROUPS = [
   ] },
 ];
 const GROUP_ICONS = [CalendarDays, Mic2, Heart, Headphones];
+const GROUP_IMAGES = [yearsImg, artistsImg, moodsImg, genresImg];
 
 interface YtResult { id: string; title: string; channel: string; duration: number; thumbnail: string }
 
@@ -195,8 +200,10 @@ export function AiDjTab(p: Props) {
         <div id="ai-dj-ideas" role="tabpanel" aria-labelledby={`ai-dj-group-${ideaGroup}`} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {SUGGESTION_GROUPS[ideaGroup].ideas.map((s, i) => (
             <Button key={s} variant="outline" disabled={!!busy} onClick={() => send(s)}
-              className="ai-dj-idea group flex h-auto min-h-28 min-w-0 flex-col items-start justify-between gap-3 rounded-lg border-border bg-card/70 p-3 text-left whitespace-normal sm:p-4">
-              <span className="flex w-full items-center justify-between text-primary"><span className="font-mono text-[10px] text-muted-foreground">0{i + 1}</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+              className="ai-dj-idea group relative isolate flex h-auto min-h-28 min-w-0 flex-col items-start justify-between gap-3 overflow-hidden rounded-lg border-border bg-card/70 p-3 text-left whitespace-normal text-white sm:p-4">
+              <img src={GROUP_IMAGES[ideaGroup]} alt="" aria-hidden="true" loading="lazy" style={{ objectPosition: `${(i * 23) % 100}% ${(i * 37) % 100}%` }} className="absolute inset-0 -z-10 h-full w-full scale-150 object-cover transition-transform duration-500 group-hover:scale-[1.6]" />
+              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/20" />
+              <span className="flex w-full items-center justify-between text-primary"><span className="font-mono text-[10px] text-white/70">0{i + 1}</span><ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
               <span className="w-full break-words text-xs font-medium leading-relaxed sm:text-sm">{s}</span>
             </Button>
           ))}

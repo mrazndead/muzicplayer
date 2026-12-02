@@ -8,3 +8,4 @@
 - [x] Lift the bottom menu up 5px across all pages.
 - [x] Make MP3 download work from the YouTube page and the AI DJ page.
 - [x] Refresh AI DJ with a music-studio design and clearer mix ideas; verify the page and existing playlist flow.- [x] Skip unplayable YouTube songs in AI DJ/radio queues; add ccMixter free source.
+- [x] Add photos to AI DJ mix ideas.
