@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { ArtworkTrack, getArtworkUrl, getYouTubeArtworkUrl, pickLocalCover } from "@/lib/audius";
 
 type Size = "150x150" | "480x480" | "1000x1000";
@@ -17,7 +17,7 @@ interface ArtworkProps {
  * Artwork with a guaranteed visual: if a remote cover 404s or is blocked,
  * it silently swaps to a deterministic local cover instead of a broken image.
  */
-export function Artwork({ track, size = "480x480", className, alt, eager, shape = "square" }: ArtworkProps) {
+export const Artwork = forwardRef<HTMLImageElement, ArtworkProps>(function Artwork({ track, size = "480x480", className, alt, eager, shape = "square" }, ref) {
   const primary = getArtworkUrl(track, size);
   const [src, setSrc] = useState(primary);
 
@@ -27,6 +27,7 @@ export function Artwork({ track, size = "480x480", className, alt, eager, shape 
 
   return (
     <img
+      ref={ref}
       src={src}
       data-artwork={shape}
       alt={alt ?? track.title}
@@ -44,4 +45,4 @@ export function Artwork({ track, size = "480x480", className, alt, eager, shape 
       }}
     />
   );
-}
+});
